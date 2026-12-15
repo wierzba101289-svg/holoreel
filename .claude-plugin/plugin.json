@@ -1,0 +1,8 @@
+{
+  "name": "holoreel",
+  "version": "0.0.0",
+  "description": "Turn one image into a vertical MP4 of a holographic 3D card with the holoreel CLI.",
+  "author": { "name": "holoreel contributors" },
+  "repository": "https://github.com/wierzba101289-svg/holoreel",
+  "license": "MIT"
+}

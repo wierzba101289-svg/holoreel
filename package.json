@@ -1,0 +1,23 @@
+{
+  "name": "holoreel",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.12.0" },
+  "bin": { "holoreel": "bin/holoreel.js" },
+  "files": ["bin", "src", "page", "skills", ".claude-plugin", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test test/cli.test.js test/mp4-check.test.js test/transfer.test.js",
+    "proba": "node proba/webcodecs.mjs",
+    "t2": "node test/e2e/export.mjs export",
+    "t3": "node test/e2e/export.mjs cli",
+    "t4": "node test/e2e/export.mjs transfer",
+    "t5": "node test/e2e/export.mjs frames"
+  },
+  "dependencies": {
+    "mediabunny": "^1.66.7",
+    "puppeteer-core": "^26.1.0",
+    "three": "^0.187.0"
+  }
+}
