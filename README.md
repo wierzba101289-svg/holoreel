@@ -91,7 +91,15 @@ Start with `holoreel --doctor`. It reports the browser, WebGL2, the GL renderer,
 
 The repository ships an agent skill at `skills/holoreel/SKILL.md`. It tells a coding agent to run `--doctor` first, render with `--json --verify`, and read the exit code.
 
-It is also packaged as a Claude Code plugin (`.claude-plugin/plugin.json`). To load it from a local clone:
+It is also packaged as a Claude Code plugin (`.claude-plugin/plugin.json`). To install it from this repository:
+
+```
+/plugin install holoreel --marketplace wierzba101289-svg/holoreel
+```
+
+The plugin adds the skill only. The CLI still runs from a clone, so clone the repository and run `npm install` as shown above.
+
+To load it from a local clone instead:
 
 ```bash
 claude --plugin-dir ./holoreel

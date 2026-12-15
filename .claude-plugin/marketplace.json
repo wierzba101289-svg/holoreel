@@ -1,0 +1,12 @@
+{
+  "name": "holoreel",
+  "description": "The holoreel skill: render a vertical MP4 of a holographic 3D card from one image.",
+  "owner":{ "name": "holoreel contributors" },
+  "plugins": [
+    {
+      "name": "holoreel",
+      "source": "./",
+      "description": "Turn one image into a vertical MP4 of a holographic 3D card with the holoreel CLI."
+    }
+  ]
+}
