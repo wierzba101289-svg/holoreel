@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Select SwiftShader on Linux
+        if: runner.os == 'Linux'
+        run: echo 'HOLOREEL_GL=swiftshader' >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npm test
+      - run: node bin/holoreel.js --doctor
+      - run: npm run t2
+      - run: npm run t3
+      - run: npm run t4
+      - run: npm run t5
